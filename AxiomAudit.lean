@@ -1,0 +1,20 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+public import RoughCalderonEndToEnd3D
+
+#print axioms RoughCalderonEndToEnd3DChallenge.exists_unique_weakIsoDirichletLift
+#print axioms RoughCalderonEndToEnd3DChallenge.calderon_end_to_end_uniqueness_3D_H1
+#print axioms RoughCalderonEndToEnd3DChallenge.calderon_end_to_end_log_stability_3D_H1
+#print axioms RoughCalderonEndToEnd3DChallenge.rough_c1_alpha_calderon_uniqueness_3D_H1
+#print axioms RoughCalderonEndToEnd3DChallenge.rough_c1_alpha_calderon_log_stability_3D_H1
+#print axioms MathlibExt.Analysis.Scattering.CalderonEndToEndDtN3D.calderon_end_to_end_uniqueness_3D_H1
+#print axioms MathlibExt.Analysis.Scattering.CalderonEndToEndDtN3D.calderon_end_to_end_log_stability_3D_H1
+#print axioms MathlibExt.Analysis.Scattering.CalderonEndToEndDtN3D.calderon_end_to_end_dtn_3D_capstone
+#print axioms MathlibExt.Analysis.Scattering.RoughCalderonEndToEnd3D.rough_c1_alpha_calderon_uniqueness_3D_H1
+#print axioms MathlibExt.Analysis.Scattering.RoughCalderonEndToEnd3D.rough_c1_alpha_calderon_log_stability_3D_H1
+#print axioms MathlibExt.Analysis.Scattering.RoughCalderonEndToEnd3D.rough_calderon_end_to_end_3D_capstone

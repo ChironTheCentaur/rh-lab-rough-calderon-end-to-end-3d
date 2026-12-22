@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: End-to-End 3D C^2 and Rough C^{1,alpha} Calderon Uniqueness and Log-Stability from Weak H^1 DtN Data
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib end-to-end formalization of the 3D
+    isotropic Calderon inverse conductivity problem for both C^2 conductivities (Sylvester-Uhlmann
+    1987, Alessandrini 1988) and genuine rough C^{1,alpha} conductivities with 1/2 < alpha <= 1
+    (Brown 1996, Caro-Garcia-Reyes 2013 — strictly rougher than C^2, requiring zero second
+    derivatives), proved directly from the non-vacuous Hilbert Sobolev weak conormal
+    Dirichlet-to-Neumann (DtN) pairing on the 3D cube Q_L = (-L/2, L/2]^3. Every theorem eliminates
+    all black-box scattering-transform assumptions, all globally C^2 Dirichlet solver assumptions,
+    and (in the rough C^{1,alpha} regime) all external H^alpha Sobolev assumptions on the Liouville
+    potential. The five compared theorems in Palomar/Challenge.lean prove: (1) unconditional
+    Lax-Milgram weak H^1(Q_L) Dirichlet solvability for every continuous uniformly elliptic
+    conductivity and every trace in H^1(Q_L); (2) end-to-end C^2 global uniqueness gamma_1 = gamma_2
+    directly from equal weak H^1 DtN pairings; (3) end-to-end C^2 explicit closed-form Alessandrini
+    logarithmic stability O((log(1/delta))^{-(2 alpha/(2 alpha + 3))}) directly from weak H^1(Q_L; C)
+    DtN operator-norm proximity <= delta; (4) end-to-end rough C^{1,alpha} (1/2 < alpha <= 1) global
+    uniqueness directly from equal weak H^1 DtN pairings; and (5) end-to-end rough C^{1,alpha}
+    explicit closed-form logarithmic stability O((log(1/delta))^{-(alpha(2 alpha - 1)/(2 alpha + 7))})
+    directly from weak H^1(Q_L; C) DtN proximity.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  msc2020:
+  - 35R30
+  - 35J15
+  - 35J20
+sources:
+- title: A global uniqueness theorem for an inverse boundary value problem
+  authors:
+  - John Sylvester
+  - Gunther Uhlmann
+  type: paper
+  location: Annals of Mathematics 125 (1987), no. 1, 153-169; doi:10.2307/1971291
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes 3D global uniqueness of C^2 positive conductivities equal to 1 outside a compact
+    subset X subset closedBall 0 R inside the cube Q_L (2R < L), directly from equal weak H^1(Q_L)
+    conormal DtN pairings with explicit finite-Fourier CGO quasimodes and zero assumed scattering
+    transforms.
+- title: Stable determination of conductivity by boundary measurements
+  authors:
+  - Giovanni Alessandrini
+  type: paper
+  location: Applicable Analysis 27 (1988), no. 1-3, 153-172; doi:10.1080/00036818808839730
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes explicit closed-form logarithmic stability O((log(1/delta))^{-(2 alpha/(2 alpha + 3))})
+    for C^2 3D conductivities directly from weak H^1(Q_L; C) DtN operator-norm proximity <= delta
+    (with explicit closed-form constant endToEndCalderonLogConst3D and threshold).
+- title: Global uniqueness in the impedance-imaging problem for less regular conductivities
+  authors:
+  - Russell M. Brown
+  type: paper
+  location: SIAM Journal on Mathematical Analysis 27 (1996), no. 4, 1049-1056; doi:10.1137/S0036141094271132
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes genuine rough C^{1,alpha} (1/2 < alpha <= 1, zero second derivatives, strictly
+    rougher than C^2) 3D global uniqueness directly from equal weak H^1(Q_L) conormal DtN pairings
+    via even-mollifier O(h^{1+alpha}) approximation, weighted l^2(Z^3) divergence-form rough CGO
+    contraction, distributional Liouville Fourier transfer, and a first-order C^1 Plancherel energy
+    identity. (Brown 1996 treats C^{3/2 + eps}; the formalization covers C^{1,alpha} for all
+    1/2 < alpha <= 1, i.e. strictly above C^{3/2}.)
+- title: Stability of the Calderon problem for less regular conductivities
+  authors:
+  - Pedro Caro
+  - Andoni Garcia
+  - Juan Manuel Reyes
+  type: paper
+  location: Journal of Differential Equations 254 (2013), no. 2, 469-492; doi:10.1016/j.jde.2012.08.031
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes explicit closed-form logarithmic stability
+    O((log(1/delta))^{-(alpha(2 alpha - 1)/(2 alpha + 7))}) for rough C^{1,alpha} (1/2 < alpha <= 1)
+    3D conductivities directly from weak H^1(Q_L; C) DtN operator-norm proximity <= delta, with
+    explicit closed-form constant roughCalderonEndToEndLogConst3D, self-contained C^{0,alpha}
+    L^2 Fourier-tail bound, and zero external H^alpha assumptions.
+completeness:
+  scope: complete
+  note: 'All five compared theorem proofs in Palomar/Solution.lean and all supporting theorems in
+    BoxSobolevH1DtN3D.lean, CalderonEndToEndDtN3D.lean, and RoughCalderonEndToEnd3D.lean verify
+    with zero sorry, zero native_decide, and strictly standard Lean axioms (propext,
+    Classical.choice, Quot.sound). Palomar/Challenge.lean contains five deliberate sorry
+    placeholders checked against Palomar/Solution.lean.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Constructed concrete Hilbert Sobolev spaces H^1(Q_L) and H^1_0(Q_L) with
+      proved Lax-Milgram weak Dirichlet solver, signed 3D harmonic Faddeev H^1_zeta multipliers,
+      finite-Fourier C^2 and weighted l^2(Z^3) rough C^{1,alpha} divergence-form CGO quasimodes,
+      distributional first-order Liouville Fourier transfer, C^1 Plancherel energy identity, and
+      self-contained C^{0,alpha} Fourier-tail bounds to prove end-to-end uniqueness and explicit
+      log-stability directly from the weak H^1(Q_L) DtN pairing.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is
+    checked by the Lean 4 kernel using strictly standard axioms. Supporting files under MathlibExt/
+    include verbatim Apache-2.0 helpers from facebookresearch/atlas-lean (see NOTICE and
+    LICENSE.atlas).
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. All five compared theorems are
+    formulated on the 3D coordinate cube Q_L = (-L/2, L/2]^3 for conductivities equal to 1 outside
+    a compact subset X subset closedBall 0 R with 2R < L, directly in the Hilbert Sobolev space
+    H^1(Q_L) with weak conormal DtN pairing (requiring no C^2 boundary regularity of Dirichlet
+    solutions and no intermediate scattering-transform assumptions). The rough regularity theorems
+    cover C^{1,alpha} for all 1/2 < alpha <= 1 (i.e. strictly above C^{3/2}); sub-C^{3/2}
+    Lipschitz/W^{1,p} uniqueness (Haberman-Tataru) is outside scope.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero warnings,
+    and all audited declarations strictly within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: RoughCalderonEndToEnd3DChallenge
+  statements:
+  - source: Unconditional Lax-Milgram weak H^1(Q_L) Dirichlet solvability for continuous uniformly elliptic isotropic conductivities
+    lean: RoughCalderonEndToEnd3DChallenge.exists_unique_weakIsoDirichletLift
+    module: Palomar.Solution
+    status: proved
+    note: Bridges H^1(Q_L) weak Dirichlet lifting to BoxSobolevH1DtN3D.weakAnisoDirichletLift.
+  - source: Sylvester-Uhlmann (1987) end-to-end 3D C^2 Calderon uniqueness directly from weak H^1(Q_L) DtN equality
+    lean: RoughCalderonEndToEnd3DChallenge.calderon_end_to_end_uniqueness_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to CalderonEndToEndDtN3D.calderon_end_to_end_uniqueness_3D_H1.
+  - source: Alessandrini (1988) end-to-end 3D C^2 explicit closed-form log-stability directly from weak H^1(Q_L; C) DtN proximity
+    lean: RoughCalderonEndToEnd3DChallenge.calderon_end_to_end_log_stability_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to CalderonEndToEndDtN3D.calderon_end_to_end_log_stability_3D_H1.
+  - source: Brown (1996) end-to-end 3D rough C^{1,alpha} (1/2 < alpha <= 1) Calderon uniqueness directly from weak H^1(Q_L) DtN equality
+    lean: RoughCalderonEndToEnd3DChallenge.rough_c1_alpha_calderon_uniqueness_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to RoughCalderonEndToEnd3D.rough_c1_alpha_calderon_uniqueness_3D_H1.
+  - source: Caro-Garcia-Reyes (2013) end-to-end 3D rough C^{1,alpha} (1/2 < alpha <= 1) explicit closed-form log-stability directly from weak H^1(Q_L; C) DtN proximity
+    lean: RoughCalderonEndToEnd3DChallenge.rough_c1_alpha_calderon_log_stability_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to RoughCalderonEndToEnd3D.rough_c1_alpha_calderon_log_stability_3D_H1.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes verbatim upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

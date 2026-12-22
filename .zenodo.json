@@ -1,0 +1,20 @@
+{
+  "title": "End-to-End 3D C^2 and Rough C^{1,alpha} Calderon Uniqueness and Log-Stability from Weak H^1 DtN Data in Lean 4",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 (v4.36.0) + Mathlib end-to-end formalization of 3D C^2 and rough C^{1,alpha} (1/2 < alpha <= 1) Calderon uniqueness and explicit closed-form logarithmic stability directly from the non-vacuous weak H^1(Q_L) conormal Dirichlet-to-Neumann pairing.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Calderon problem",
+    "inverse conductivity problem",
+    "rough conductivities",
+    "logarithmic stability",
+    "complex geometrical optics"
+  ]
+}

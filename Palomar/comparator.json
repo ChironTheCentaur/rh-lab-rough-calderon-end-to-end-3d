@@ -1,0 +1,45 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "RoughCalderonEndToEnd3DChallenge.exists_unique_weakIsoDirichletLift",
+    "RoughCalderonEndToEnd3DChallenge.calderon_end_to_end_uniqueness_3D_H1",
+    "RoughCalderonEndToEnd3DChallenge.calderon_end_to_end_log_stability_3D_H1",
+    "RoughCalderonEndToEnd3DChallenge.rough_c1_alpha_calderon_uniqueness_3D_H1",
+    "RoughCalderonEndToEnd3DChallenge.rough_c1_alpha_calderon_log_stability_3D_H1"
+  ],
+  "definition_names": [
+    "RoughCalderonEndToEnd3DChallenge.isoMat3",
+    "RoughCalderonEndToEnd3DChallenge.boxCoordEquiv",
+    "RoughCalderonEndToEnd3DChallenge.boxCube",
+    "RoughCalderonEndToEnd3DChallenge.boxPoint",
+    "RoughCalderonEndToEnd3DChallenge.boxSetND",
+    "RoughCalderonEndToEnd3DChallenge.gradVec",
+    "RoughCalderonEndToEnd3DChallenge.VanishesBoxBdryR",
+    "RoughCalderonEndToEnd3DChallenge.jet4",
+    "RoughCalderonEndToEnd3DChallenge.IsH1Jet",
+    "RoughCalderonEndToEnd3DChallenge.H1Box3",
+    "RoughCalderonEndToEnd3DChallenge.H10Box3",
+    "RoughCalderonEndToEnd3DChallenge.h1AnisoBilin",
+    "RoughCalderonEndToEnd3DChallenge.h1IsoBilinC",
+    "RoughCalderonEndToEnd3DChallenge.IsWeakH1IsoHarmonic",
+    "RoughCalderonEndToEnd3DChallenge.HasEqualWeakH1IsoDtN",
+    "RoughCalderonEndToEnd3DChallenge.HasWeakH1IsoDtNCloseC",
+    "RoughCalderonEndToEnd3DChallenge.unitBallVol",
+    "RoughCalderonEndToEnd3DChallenge.liouvillePotentialReal",
+    "RoughCalderonEndToEnd3DChallenge.endToEndCalderonLogConst3D",
+    "RoughCalderonEndToEnd3DChallenge.roughCgoContrConst3D",
+    "RoughCalderonEndToEnd3DChallenge.roughCgoSrcConst3D",
+    "RoughCalderonEndToEnd3DChallenge.roughBilinPerturbConst3D",
+    "RoughCalderonEndToEnd3DChallenge.distMollDiffConst3D",
+    "RoughCalderonEndToEnd3DChallenge.roughCgoH1FactorConst3D",
+    "RoughCalderonEndToEnd3DChallenge.roughDtNRemConst3D",
+    "RoughCalderonEndToEnd3DChallenge.roughCalderonEndToEndLogConst3D"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
