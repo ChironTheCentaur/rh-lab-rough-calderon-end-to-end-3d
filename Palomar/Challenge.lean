@@ -7,28 +7,36 @@ module
 public import Mathlib
 
 /-!
-# Challenge: End-to-End 3D `C²` and Rough `C^{1,α}` Calderón Uniqueness & Log-Stability from Weak `H¹(Q_L)` DtN Data
+# Challenge: Unconditional 3D `C²` and Rough `C^{1,α}` Calderón Uniqueness & Log-Stability from Weak `H¹(Q_L)` DtN Data
 
-Five self-contained Mathlib-only theorems establishing end-to-end 3D isotropic Calderón global
-uniqueness and explicit closed-form logarithmic stability directly from the non-vacuous Hilbert
-Sobolev weak conormal Dirichlet-to-Neumann (DtN) pairing on `Q_L = (-L/2, L/2]³` — with ZERO
-assumed scattering-transform equality, ZERO globally `C²` Dirichlet solver assumptions, and ZERO
-second derivatives in the rough `C^{1,α}` (`1/2 < α ≤ 1`) regime:
+Seven self-contained Mathlib-only theorems establishing **unconditional** 3D isotropic Calderón
+global uniqueness (with **zero** `γ = 1` boundary normalization, **zero** second derivatives in
+the rough `C^{1,α}` `1/2 < α ≤ 1` regime, **zero** scattering-transform assumptions, and **zero**
+globally `C²` Dirichlet solver assumptions) together with explicit closed-form logarithmic
+stability directly from the non-vacuous Hilbert Sobolev weak conormal Dirichlet-to-Neumann (DtN)
+pairing on the 3D cube `Q_L = (-L/2, L/2]³`:
 
 1. `exists_unique_weakIsoDirichletLift`: unconditional Lax–Milgram weak `H¹(Q_L)` Dirichlet
    solvability for every continuous uniformly elliptic conductivity `0 < c_min ≤ γ ≤ C_max` and
-   every trace `G ∈ H¹(Q_L)` (non-vacuity of the weak conormal DtN pairing).
-2. `calderon_end_to_end_uniqueness_3D_H1`: Sylvester–Uhlmann (1987) global uniqueness `γ₁ = γ₂`
-   for `C²` conductivities directly from `HasEqualWeakH1IsoDtN`.
-3. `calderon_end_to_end_log_stability_3D_H1`: Alessandrini (1988) explicit closed-form logarithmic
-   stability `O((log(1/δ))^{-(2α/(2α+3))})` directly from weak `H¹(Q_L; ℂ)` DtN operator-norm
-   proximity `‖Λ_{γ₁} - Λ_{γ₂}‖_{H¹ → (H¹)^*} ≤ δ`.
-4. `rough_c1_alpha_calderon_uniqueness_3D_H1`: genuine rough `C^{1,α}` (`1/2 < α ≤ 1`, strictly
-   rougher than `C²`, zero second derivatives!) 3D Calderón global uniqueness `γ₁ = γ₂` directly
+   every trace `G ∈ H¹(Q_L)`.
+2. `iso_bdry_fderiv_determination_3D_H1`: full first-order boundary determination (`γ₁ = γ₂` and
+   `fderiv ℝ γ₁ = fderiv ℝ γ₂` on all of `∂Q_L`: faces, edges, and corners) for `C^{1,α}`
+   (`0 < α ≤ 1`) conductivities directly from `HasEqualWeakH1IsoDtN`.
+3. `unconditional_rough_c1_alpha_calderon_3D_H1`: **unconditional** genuine rough `C^{1,α}`
+   (`1/2 < α ≤ 1`, zero `γ = 1` boundary normalization, zero second derivatives!) 3D Calderón
+   global uniqueness `∀ x ∈ closedBox3 L, γ₁ x = γ₂ x` directly from `HasEqualWeakH1IsoDtN`.
+4. `unconditional_c2_calderon_3D_H1`: **unconditional** Sylvester–Uhlmann (1987) `C²` 3D Calderón
+   global uniqueness `∀ x ∈ closedBox3 L, γ₁ x = γ₂ x` with zero boundary normalization directly
    from `HasEqualWeakH1IsoDtN`.
-5. `rough_c1_alpha_calderon_log_stability_3D_H1`: genuine rough `C^{1,α}` (`1/2 < α ≤ 1`, zero
-   second derivatives, zero external `H^α` assumption) explicit closed-form logarithmic stability
-   `O((log(1/δ))^{-(α(2α-1)/(2α+7))})` directly from weak `H¹(Q_L; ℂ)` DtN proximity.
+5. `unconditional_calderon_3D_nonvacuous`: explicit non-vacuity witness (`γ(x) = 3 + cos(x₀)`,
+   `2 ≤ γ ≤ 4`, `γ ≠ 1` everywhere on `∂Q_L`, non-constant) satisfying every hypothesis of the
+   unconditional theorems.
+6. `calderon_end_to_end_log_stability_3D_H1`: Alessandrini (1988) explicit closed-form logarithmic
+   stability `O((log(1/δ))^{-(2α/(2α+3))})` directly from weak `H¹(Q_L; ℂ)` DtN proximity `≤ δ`.
+7. `rough_c1_alpha_calderon_log_stability_3D_H1`: Caro–García–Reyes (2013) genuine rough
+   `C^{1,α}` (`1/2 < α ≤ 1`, zero second derivatives, zero external `H^α` assumption) explicit
+   closed-form logarithmic stability `O((log(1/δ))^{-(α(2α-1)/(2α+7))})` directly from weak
+   `H¹(Q_L; ℂ)` DtN proximity `≤ δ`.
 -/
 
 set_option autoImplicit false
@@ -207,6 +215,14 @@ noncomputable def roughCalderonEndToEndLogConst3D (L c_min C_max M₁ L₁ α : 
   let θ := α * (2 * α - 1) / (2 * α + 7)
   Real.sqrt ((L ^ 2 * C_max ^ 2 / (3 * c_min)) * C_E) * (8 * L) ^ θ
 
+/-- Compact closed 3D cube `[-L/2, L/2]³`. -/
+noncomputable def closedBox3 (L : ℝ) : Set R3 :=
+  boxCoordEquiv b3 '' (Set.univ.pi fun _ : Fin 3 => Set.Icc (-L / 2) (L / 2))
+
+/-- Boundary `∂([-L/2, L/2]³)` of the closed 3D cube (all 6 faces, 12 edges, and 8 corners). -/
+def boxBdry3 (L : ℝ) : Set R3 :=
+  { x : R3 | x ∈ closedBox3 L ∧ ∃ j : Fin 3, |x j| = L / 2 }
+
 /-- **Unconditional `H¹(Q_L)` Weak Dirichlet Solvability (Non-Vacuity of Weak DtN):**
 for every `L > 0` and every continuous uniformly elliptic isotropic conductivity
 `0 < c_min ≤ γ(x) ≤ C_max`, every `G ∈ H¹(Q_L)` admits a unique weak `γ`-harmonic Dirichlet lift
@@ -217,18 +233,56 @@ theorem exists_unique_weakIsoDirichletLift {L c_min C_max : ℝ}
     ∀ G ∈ H1Box3 L, ∃! U : H1Ambient L, IsWeakH1IsoHarmonic L γ U ∧ U - G ∈ H10Box3 L := by
   sorry
 
-/-- **End-to-End 3D `C²` Calderón Global Uniqueness (Sylvester–Uhlmann 1987) from Weak `H¹` DtN:**
-equal weak `H¹(Q_L)` conormal DtN pairings directly imply `γ₁ = γ₂` (zero assumed scattering
-transforms, zero `C²` Dirichlet solver assumptions). -/
-theorem calderon_end_to_end_uniqueness_3D_H1 {X : Set R3} (hX : MeasurableSet X)
-    {R L c_min C_max : ℝ} (hR : 0 < R) (hXsub : X ⊆ Metric.closedBall (0 : R3) R)
-    (hRL : 2 * R < L) (hc_min : 0 < c_min) (hc_le : c_min ≤ C_max)
+/-- **Full First-Order Boundary Determination (`γ` and `Dγ` on all of `∂Q_L`):**
+for `C^{1,α}` (`0 < α ≤ 1`) uniformly elliptic conductivities `γ₁, γ₂`, equal weak `H¹(Q_L)`
+conormal DtN pairings uniquely determine both `γ₁ p = γ₂ p` and `fderiv ℝ γ₁ p = fderiv ℝ γ₂ p`
+at every point `p ∈ boxBdry3 L` (all faces, edges, and corners). -/
+theorem iso_bdry_fderiv_determination_3D_H1 {L c_min C_max L₁ α : ℝ}
+    (hL : 0 < L) (hc_min : 0 < c_min) (hL₁ : 0 ≤ L₁) (hα0 : 0 < α) (hα1 : α ≤ 1)
+    {γ₁ γ₂ : R3 → ℝ} (hγ₁ : ContDiff ℝ 1 γ₁) (hγ₂ : ContDiff ℝ 1 γ₂)
+    (hbnd₁ : ∀ x, c_min ≤ γ₁ x ∧ γ₁ x ≤ C_max) (hbnd₂ : ∀ x, c_min ≤ γ₂ x ∧ γ₂ x ≤ C_max)
+    (hhol₁ : ∀ x ∈ closedBox3 L, ∀ y ∈ closedBox3 L,
+      ‖fderiv ℝ γ₁ x - fderiv ℝ γ₁ y‖ ≤ L₁ * ‖x - y‖ ^ α)
+    (hhol₂ : ∀ x ∈ closedBox3 L, ∀ y ∈ closedBox3 L,
+      ‖fderiv ℝ γ₂ x - fderiv ℝ γ₂ y‖ ≤ L₁ * ‖x - y‖ ^ α)
+    (hdtn : HasEqualWeakH1IsoDtN L γ₁ γ₂) :
+    ∀ p ∈ boxBdry3 L, γ₁ p = γ₂ p ∧ fderiv ℝ γ₁ p = fderiv ℝ γ₂ p := by
+  sorry
+
+/-- **Unconditional Rough `C^{1,α}` (`1/2 < α ≤ 1`) 3D Calderón Global Uniqueness from Weak `H¹` DtN:**
+with **ZERO** `γ = 1` boundary normalization, **ZERO** second derivatives, **ZERO** scattering
+transform assumptions, and **ZERO** `C²` Dirichlet solver assumptions, equal weak `H¹(Q_L)`
+conormal DtN pairings directly imply `γ₁ x = γ₂ x` for all `x ∈ closedBox3 L`. -/
+theorem unconditional_rough_c1_alpha_calderon_3D_H1 {L c_min C_max L₁ α : ℝ}
+    (hL : 0 < L) (hc_min : 0 < c_min) (hL₁ : 0 ≤ L₁) (hα_lo : 1 / 2 < α) (hα_hi : α ≤ 1)
+    {γ₁ γ₂ : R3 → ℝ} (hγ₁ : ContDiff ℝ 1 γ₁) (hγ₂ : ContDiff ℝ 1 γ₂)
+    (hbnd₁ : ∀ x, c_min ≤ γ₁ x ∧ γ₁ x ≤ C_max) (hbnd₂ : ∀ x, c_min ≤ γ₂ x ∧ γ₂ x ≤ C_max)
+    (hhol₁ : ∀ x ∈ closedBox3 (3 * L), ∀ y ∈ closedBox3 (3 * L),
+      ‖fderiv ℝ γ₁ x - fderiv ℝ γ₁ y‖ ≤ L₁ * ‖x - y‖ ^ α)
+    (hhol₂ : ∀ x ∈ closedBox3 (3 * L), ∀ y ∈ closedBox3 (3 * L),
+      ‖fderiv ℝ γ₂ x - fderiv ℝ γ₂ y‖ ≤ L₁ * ‖x - y‖ ^ α)
+    (hdtn : HasEqualWeakH1IsoDtN L γ₁ γ₂) :
+    ∀ x ∈ closedBox3 L, γ₁ x = γ₂ x := by
+  sorry
+
+/-- **Unconditional `C²` 3D Calderón Global Uniqueness (Sylvester–Uhlmann 1987) from Weak `H¹` DtN:**
+with **ZERO** `γ = 1` boundary normalization, equal weak `H¹(Q_L)` conormal DtN pairings directly
+imply `γ₁ x = γ₂ x` for all `x ∈ closedBox3 L`. -/
+theorem unconditional_c2_calderon_3D_H1 {L c_min C_max : ℝ}
+    (hL : 0 < L) (hc_min : 0 < c_min)
     {γ₁ γ₂ : R3 → ℝ} (hγ₁ : ContDiff ℝ 2 γ₁) (hγ₂ : ContDiff ℝ 2 γ₂)
-    (hγ₁pos : ∀ x, 0 < γ₁ x) (hγ₂pos : ∀ x, 0 < γ₂ x)
-    (hsupp₁ : tsupport (fun x => γ₁ x - 1) ⊆ X) (hsupp₂ : tsupport (fun x => γ₂ x - 1) ⊆ X)
     (hbnd₁ : ∀ x, c_min ≤ γ₁ x ∧ γ₁ x ≤ C_max) (hbnd₂ : ∀ x, c_min ≤ γ₂ x ∧ γ₂ x ≤ C_max)
     (hdtn : HasEqualWeakH1IsoDtN L γ₁ γ₂) :
-    γ₁ = γ₂ := by
+    ∀ x ∈ closedBox3 L, γ₁ x = γ₂ x := by
+  sorry
+
+/-- **Explicit Non-Vacuity Witness (Unnormalized Non-Constant Conductivity):**
+for every `L > 0`, there exists a smooth non-constant conductivity `γ` bounded in `[2, 4]` with
+`γ ≠ 1` everywhere on `∂Q_L` satisfying `HasEqualWeakH1IsoDtN L γ γ`. -/
+theorem unconditional_calderon_3D_nonvacuous {L : ℝ} (hL : 0 < L) :
+    ∃ (γ : R3 → ℝ), ContDiff ℝ 2 γ ∧ (∀ x, (2 : ℝ) ≤ γ x ∧ γ x ≤ 4) ∧
+      (∀ x ∈ boxBdry3 L, γ x ≠ 1) ∧ (∃ x y : R3, γ x ≠ γ y) ∧
+      HasEqualWeakH1IsoDtN L γ γ := by
   sorry
 
 /-- **End-to-End 3D `C²` Calderón Explicit Logarithmic Stability (Alessandrini 1988) from Weak `H¹` DtN:**
@@ -260,22 +314,6 @@ theorem calderon_end_to_end_log_stability_3D_H1 {X : Set R3} (hX : MeasurableSet
     Real.sqrt (∫ x in boxSetND b3 L, (γ₁ x - γ₂ x) ^ 2) ≤
       endToEndCalderonLogConst3D L c_min C_max M₁ M S_H *
         (Real.log (1 / δ)) ^ (-(2 * α / (2 * α + 3))) := by
-  sorry
-
-/-- **End-to-End Rough `C^{1,α}` (`1/2 < α ≤ 1`) 3D Calderón Global Uniqueness from Weak `H¹` DtN:**
-requiring ONLY `ContDiff ℝ 1` + `α`-Hölder Fréchet derivative (zero second derivatives!), equal
-weak `H¹(Q_L)` conormal DtN pairings directly imply `γ₁ = γ₂`. -/
-theorem rough_c1_alpha_calderon_uniqueness_3D_H1 {X : Set R3}
-    {R L c_min C_max L₁ α : ℝ} (hR : 0 < R) (hXsub : X ⊆ Metric.closedBall (0 : R3) R)
-    (hRL : 2 * R < L) (hc_min : 0 < c_min) (hL₁ : 0 ≤ L₁)
-    (hα_lo : 1 / 2 < α) (hα_hi : α ≤ 1)
-    {γ₁ γ₂ : R3 → ℝ} (hγ₁ : ContDiff ℝ 1 γ₁) (hγ₂ : ContDiff ℝ 1 γ₂)
-    (hsupp₁ : tsupport (fun x => γ₁ x - 1) ⊆ X) (hsupp₂ : tsupport (fun x => γ₂ x - 1) ⊆ X)
-    (hbnd₁ : ∀ x, c_min ≤ γ₁ x ∧ γ₁ x ≤ C_max) (hbnd₂ : ∀ x, c_min ≤ γ₂ x ∧ γ₂ x ≤ C_max)
-    (hhol₁ : ∀ x y : R3, ‖fderiv ℝ γ₁ x - fderiv ℝ γ₁ y‖ ≤ L₁ * ‖x - y‖ ^ α)
-    (hhol₂ : ∀ x y : R3, ‖fderiv ℝ γ₂ x - fderiv ℝ γ₂ y‖ ≤ L₁ * ‖x - y‖ ^ α)
-    (hdtn : HasEqualWeakH1IsoDtN L γ₁ γ₂) :
-    γ₁ = γ₂ := by
   sorry
 
 /-- **End-to-End Rough `C^{1,α}` (`1/2 < α ≤ 1`) 3D Calderón Explicit Log-Stability from Weak `H¹` DtN:**

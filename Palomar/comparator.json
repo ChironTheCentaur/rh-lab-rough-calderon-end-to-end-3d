@@ -3,9 +3,11 @@
   "solution_module": "Palomar.Solution",
   "theorem_names": [
     "RoughCalderonEndToEnd3DChallenge.exists_unique_weakIsoDirichletLift",
-    "RoughCalderonEndToEnd3DChallenge.calderon_end_to_end_uniqueness_3D_H1",
+    "RoughCalderonEndToEnd3DChallenge.iso_bdry_fderiv_determination_3D_H1",
+    "RoughCalderonEndToEnd3DChallenge.unconditional_rough_c1_alpha_calderon_3D_H1",
+    "RoughCalderonEndToEnd3DChallenge.unconditional_c2_calderon_3D_H1",
+    "RoughCalderonEndToEnd3DChallenge.unconditional_calderon_3D_nonvacuous",
     "RoughCalderonEndToEnd3DChallenge.calderon_end_to_end_log_stability_3D_H1",
-    "RoughCalderonEndToEnd3DChallenge.rough_c1_alpha_calderon_uniqueness_3D_H1",
     "RoughCalderonEndToEnd3DChallenge.rough_c1_alpha_calderon_log_stability_3D_H1"
   ],
   "definition_names": [
@@ -34,7 +36,9 @@
     "RoughCalderonEndToEnd3DChallenge.distMollDiffConst3D",
     "RoughCalderonEndToEnd3DChallenge.roughCgoH1FactorConst3D",
     "RoughCalderonEndToEnd3DChallenge.roughDtNRemConst3D",
-    "RoughCalderonEndToEnd3DChallenge.roughCalderonEndToEndLogConst3D"
+    "RoughCalderonEndToEnd3DChallenge.roughCalderonEndToEndLogConst3D",
+    "RoughCalderonEndToEnd3DChallenge.closedBox3",
+    "RoughCalderonEndToEnd3DChallenge.boxBdry3"
   ],
   "permitted_axioms": [
     "propext",

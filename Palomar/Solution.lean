@@ -8,7 +8,7 @@ public import Mathlib
 public import RoughCalderonEndToEnd3D
 
 /-!
-# Solution: End-to-End 3D `C²` and Rough `C^{1,α}` Calderón Uniqueness & Log-Stability from Weak `H¹(Q_L)` DtN Data
+# Solution: Unconditional 3D `C²` and Rough `C^{1,α}` Calderón Uniqueness & Log-Stability from Weak `H¹(Q_L)` DtN Data
 -/
 
 set_option autoImplicit false
@@ -186,6 +186,14 @@ noncomputable def roughCalderonEndToEndLogConst3D (L c_min C_max M₁ L₁ α : 
     6 * M_dφ * K_tail * L_a + 6 * M_φ * K_tail * (M₁ / c_min) * L_a
   let θ := α * (2 * α - 1) / (2 * α + 7)
   Real.sqrt ((L ^ 2 * C_max ^ 2 / (3 * c_min)) * C_E) * (8 * L) ^ θ
+
+/-- Compact closed 3D cube `[-L/2, L/2]³`. -/
+noncomputable def closedBox3 (L : ℝ) : Set R3 :=
+  boxCoordEquiv b3 '' (Set.univ.pi fun _ : Fin 3 => Set.Icc (-L / 2) (L / 2))
+
+/-- Boundary `∂([-L/2, L/2]³)` of the closed 3D cube (all 6 faces, 12 edges, and 8 corners). -/
+def boxBdry3 (L : ℝ) : Set R3 :=
+  { x : R3 | x ∈ closedBox3 L ∧ ∃ j : Fin 3, |x j| = L / 2 }
 
 section Bridge
 
@@ -453,18 +461,64 @@ theorem exists_unique_weakIsoDirichletLift {L c_min C_max : ℝ}
     (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.weakAnisoDirichletLift_unique
       hL hc_min hA hE hV_0 hV_h)
 
-theorem calderon_end_to_end_uniqueness_3D_H1 {X : Set R3} (hX : MeasurableSet X)
-    {R L c_min C_max : ℝ} (hR : 0 < R) (hXsub : X ⊆ Metric.closedBall (0 : R3) R)
-    (hRL : 2 * R < L) (hc_min : 0 < c_min) (hc_le : c_min ≤ C_max)
+theorem iso_bdry_fderiv_determination_3D_H1 {L c_min C_max L₁ α : ℝ}
+    (hL : 0 < L) (hc_min : 0 < c_min) (hL₁ : 0 ≤ L₁) (hα0 : 0 < α) (hα1 : α ≤ 1)
+    {γ₁ γ₂ : R3 → ℝ} (hγ₁ : ContDiff ℝ 1 γ₁) (hγ₂ : ContDiff ℝ 1 γ₂)
+    (hbnd₁ : ∀ x, c_min ≤ γ₁ x ∧ γ₁ x ≤ C_max) (hbnd₂ : ∀ x, c_min ≤ γ₂ x ∧ γ₂ x ≤ C_max)
+    (hhol₁ : ∀ x ∈ closedBox3 L, ∀ y ∈ closedBox3 L,
+      ‖fderiv ℝ γ₁ x - fderiv ℝ γ₁ y‖ ≤ L₁ * ‖x - y‖ ^ α)
+    (hhol₂ : ∀ x ∈ closedBox3 L, ∀ y ∈ closedBox3 L,
+      ‖fderiv ℝ γ₂ x - fderiv ℝ γ₂ y‖ ≤ L₁ * ‖x - y‖ ^ α)
+    (hdtn : HasEqualWeakH1IsoDtN L γ₁ γ₂) :
+    ∀ p ∈ boxBdry3 L, γ₁ p = γ₂ p ∧ fderiv ℝ γ₁ p = fderiv ℝ γ₂ p := by
+  have hdtn' := hasEqualWeakH1IsoDtN_toExt hL hc_min hγ₁.continuous hγ₂.continuous hbnd₁ hbnd₂ hdtn
+  intro p hp
+  exact ⟨MathlibExt.Analysis.Scattering.UnconditionalRoughCalderon3D.iso_bdry_value_determination_3D_H1
+      hL hc_min hγ₁ hγ₂ hbnd₁ hbnd₂ hdtn' p hp,
+    MathlibExt.Analysis.Scattering.UnconditionalRoughCalderon3D.iso_bdry_fderiv_determination_3D_H1
+      hL hc_min hL₁ hα0 hα1 hγ₁ hγ₂ hbnd₁ hbnd₂ hhol₁ hhol₂ hdtn' p hp⟩
+
+theorem unconditional_rough_c1_alpha_calderon_3D_H1 {L c_min C_max L₁ α : ℝ}
+    (hL : 0 < L) (hc_min : 0 < c_min) (hL₁ : 0 ≤ L₁) (hα_lo : 1 / 2 < α) (hα_hi : α ≤ 1)
+    {γ₁ γ₂ : R3 → ℝ} (hγ₁ : ContDiff ℝ 1 γ₁) (hγ₂ : ContDiff ℝ 1 γ₂)
+    (hbnd₁ : ∀ x, c_min ≤ γ₁ x ∧ γ₁ x ≤ C_max) (hbnd₂ : ∀ x, c_min ≤ γ₂ x ∧ γ₂ x ≤ C_max)
+    (hhol₁ : ∀ x ∈ closedBox3 (3 * L), ∀ y ∈ closedBox3 (3 * L),
+      ‖fderiv ℝ γ₁ x - fderiv ℝ γ₁ y‖ ≤ L₁ * ‖x - y‖ ^ α)
+    (hhol₂ : ∀ x ∈ closedBox3 (3 * L), ∀ y ∈ closedBox3 (3 * L),
+      ‖fderiv ℝ γ₂ x - fderiv ℝ γ₂ y‖ ≤ L₁ * ‖x - y‖ ^ α)
+    (hdtn : HasEqualWeakH1IsoDtN L γ₁ γ₂) :
+    ∀ x ∈ closedBox3 L, γ₁ x = γ₂ x :=
+  MathlibExt.Analysis.Scattering.UnconditionalRoughCalderon3D.unconditional_rough_c1_alpha_calderon_3D_H1
+    hL hc_min hL₁ hα_lo hα_hi hγ₁ hγ₂ hbnd₁ hbnd₂ hhol₁ hhol₂
+    (hasEqualWeakH1IsoDtN_toExt hL hc_min hγ₁.continuous hγ₂.continuous hbnd₁ hbnd₂ hdtn)
+
+theorem unconditional_c2_calderon_3D_H1 {L c_min C_max : ℝ}
+    (hL : 0 < L) (hc_min : 0 < c_min)
     {γ₁ γ₂ : R3 → ℝ} (hγ₁ : ContDiff ℝ 2 γ₁) (hγ₂ : ContDiff ℝ 2 γ₂)
-    (hγ₁pos : ∀ x, 0 < γ₁ x) (hγ₂pos : ∀ x, 0 < γ₂ x)
-    (hsupp₁ : tsupport (fun x => γ₁ x - 1) ⊆ X) (hsupp₂ : tsupport (fun x => γ₂ x - 1) ⊆ X)
     (hbnd₁ : ∀ x, c_min ≤ γ₁ x ∧ γ₁ x ≤ C_max) (hbnd₂ : ∀ x, c_min ≤ γ₂ x ∧ γ₂ x ≤ C_max)
     (hdtn : HasEqualWeakH1IsoDtN L γ₁ γ₂) :
-    γ₁ = γ₂ :=
-  MathlibExt.Analysis.Scattering.CalderonEndToEndDtN3D.calderon_end_to_end_uniqueness_3D_H1
-    hX hR hXsub hRL hc_min hc_le hγ₁ hγ₂ hγ₁pos hγ₂pos hsupp₁ hsupp₂ hbnd₁ hbnd₂
-    (hasEqualWeakH1IsoDtN_toExt (by linarith : 0 < L) hc_min hγ₁.continuous hγ₂.continuous hbnd₁ hbnd₂ hdtn)
+    ∀ x ∈ closedBox3 L, γ₁ x = γ₂ x :=
+  MathlibExt.Analysis.Scattering.UnconditionalRoughCalderon3D.unconditional_c2_calderon_3D_H1
+    hL hc_min hγ₁ hγ₂ hbnd₁ hbnd₂
+    (hasEqualWeakH1IsoDtN_toExt hL hc_min hγ₁.continuous hγ₂.continuous hbnd₁ hbnd₂ hdtn)
+
+theorem unconditional_calderon_3D_nonvacuous {L : ℝ} (hL : 0 < L) :
+    ∃ (γ : R3 → ℝ), ContDiff ℝ 2 γ ∧ (∀ x, (2 : ℝ) ≤ γ x ∧ γ x ≤ 4) ∧
+      (∀ x ∈ boxBdry3 L, γ x ≠ 1) ∧ (∃ x y : R3, γ x ≠ γ y) ∧
+      HasEqualWeakH1IsoDtN L γ γ := by
+  obtain ⟨γ, hγ, hbnd, hne1, hnonconst, _⟩ :=
+    MathlibExt.Analysis.Scattering.UnconditionalRoughCalderon3D.unconditional_calderon_3D_nonvacuous hL
+  refine ⟨γ, hγ, hbnd, hne1, hnonconst, ?_⟩
+  intro g h hg hh G H U₁ U₂ hG _ hU₁ hsub₁ hU₂ hsub₂
+  have hG_eq := eq_embH1_of_isH1Jet hL (hg.of_le (by norm_num)) hG
+  have hG_mem : G ∈ H1Box3 L := by
+    rw [hG_eq]
+    exact (mem_H1Box3_iff L _).mpr
+      (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.embH1 L hL g (hg.of_le (by norm_num))).2
+  obtain ⟨U₀, _, huniq⟩ := exists_unique_weakIsoDirichletLift hL (by norm_num : (0 : ℝ) < 2)
+    hγ.continuous hbnd G hG_mem
+  have h12 : U₁ = U₂ := (huniq U₁ ⟨hU₁, hsub₁⟩).trans (huniq U₂ ⟨hU₂, hsub₂⟩).symm
+  rw [h12]
 
 theorem calderon_end_to_end_log_stability_3D_H1 {X : Set R3} (hX : MeasurableSet X)
     {R L c_min C_max M₁ M α S_H δ : ℝ}
@@ -496,21 +550,6 @@ theorem calderon_end_to_end_log_stability_3D_H1 {X : Set R3} (hX : MeasurableSet
     hX hR hXsub hRL hc_min hc_le hM₁ hM hα hSH hδ0 hδ_small hγ₁ hγ₂ hγ₁pos hγ₂pos
     hsupp₁ hsupp₂ hbnd₁ hbnd₂ hgrad₁ hgrad₂ hq₁_le hq₂_le hsob₁_int hsob₁_le hsob₂_int hsob₂_le
     (hasWeakH1IsoDtNCloseC_toExt (by linarith : 0 < L) hc_min hγ₁.continuous hγ₂.continuous hbnd₁ hbnd₂ hdtn_δ)
-
-theorem rough_c1_alpha_calderon_uniqueness_3D_H1 {X : Set R3}
-    {R L c_min C_max L₁ α : ℝ} (hR : 0 < R) (hXsub : X ⊆ Metric.closedBall (0 : R3) R)
-    (hRL : 2 * R < L) (hc_min : 0 < c_min) (hL₁ : 0 ≤ L₁)
-    (hα_lo : 1 / 2 < α) (hα_hi : α ≤ 1)
-    {γ₁ γ₂ : R3 → ℝ} (hγ₁ : ContDiff ℝ 1 γ₁) (hγ₂ : ContDiff ℝ 1 γ₂)
-    (hsupp₁ : tsupport (fun x => γ₁ x - 1) ⊆ X) (hsupp₂ : tsupport (fun x => γ₂ x - 1) ⊆ X)
-    (hbnd₁ : ∀ x, c_min ≤ γ₁ x ∧ γ₁ x ≤ C_max) (hbnd₂ : ∀ x, c_min ≤ γ₂ x ∧ γ₂ x ≤ C_max)
-    (hhol₁ : ∀ x y : R3, ‖fderiv ℝ γ₁ x - fderiv ℝ γ₁ y‖ ≤ L₁ * ‖x - y‖ ^ α)
-    (hhol₂ : ∀ x y : R3, ‖fderiv ℝ γ₂ x - fderiv ℝ γ₂ y‖ ≤ L₁ * ‖x - y‖ ^ α)
-    (hdtn : HasEqualWeakH1IsoDtN L γ₁ γ₂) :
-    γ₁ = γ₂ :=
-  MathlibExt.Analysis.Scattering.RoughCalderonEndToEnd3D.rough_c1_alpha_calderon_uniqueness_3D_H1
-    hR hXsub hRL hc_min hL₁ hα_lo hα_hi hγ₁ hγ₂ hsupp₁ hsupp₂ hbnd₁ hbnd₂ hhol₁ hhol₂
-    (hasEqualWeakH1IsoDtN_toExt (by linarith : 0 < L) hc_min hγ₁.continuous hγ₂.continuous hbnd₁ hbnd₂ hdtn)
 
 theorem rough_c1_alpha_calderon_log_stability_3D_H1 {X : Set R3}
     {R L c_min C_max M₁ L₁ α δ : ℝ} (hR : 0 < R) (hXsub : X ⊆ Metric.closedBall (0 : R3) R)

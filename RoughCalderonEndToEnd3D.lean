@@ -6,3 +6,4 @@ module
 
 public import MathlibExt.Analysis.Scattering.CalderonEndToEndDtN3D
 public import MathlibExt.Analysis.Scattering.RoughCalderonEndToEnd3D
+public import MathlibExt.Analysis.Scattering.UnconditionalRoughCalderon3D
